@@ -3,12 +3,12 @@ kind: Ingress
 metadata:
   name: {{ include "laravel.fullname" . }}-ingress
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-live
-    nginx.ingress.kubernetes.io/proxy-body-size: 32m
+    {{- $annotations := dict "cert-manager.io/cluster-issuer" "letsencrypt-live" "acme.cert-manager.io/http01-ingress-class" "traefik" "traefik.ingress.kubernetes.io/router.middlewares" (printf "%s-%s-body-size@kubernetescrd" .Release.Namespace (include "laravel.fullname" .)) }}
+    {{- toYaml (mergeOverwrite $annotations (.Values.ingress.annotations | default dict)) | nindent 4 }}
   labels:
     name: {{ include "laravel.fullname" . }}-ingress
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
 {{- if .Values.ingress.hosts }}
 {{- range .Values.ingress.hosts }}

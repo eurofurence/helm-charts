@@ -103,6 +103,7 @@ ingress:
   #   - another-domain.com
   pathPrefix: ""  # Set to "/your-app" to host under domain.com/your-app
   annotations: {}
+  maxRequestBodyBytes: 33554432
 
 image:
   repository: eurofurence/XXXXXXXX
