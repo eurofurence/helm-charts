@@ -3,7 +3,7 @@ kind: Ingress
 metadata:
   name: {{ include "laravel.fullname" . }}-ingress
   annotations:
-    {{- $annotations := dict "cert-manager.io/cluster-issuer" "letsencrypt-live" "acme.cert-manager.io/http01-ingress-class" "traefik" "traefik.ingress.kubernetes.io/router.middlewares" (printf "%s-%s-body-size@kubernetescrd" .Release.Namespace (include "laravel.fullname" .)) }}
+    {{- $annotations := dict "cert-manager.io/cluster-issuer" "letsencrypt-live" "acme.cert-manager.io/http01-ingress-class" "traefik" "nginx.ingress.kubernetes.io/proxy-body-size" (.Values.ingress.maxRequestBodyBytes | int64 | toString) "traefik.ingress.kubernetes.io/router.middlewares" (printf "%s-%s-body-size@kubernetescrd" .Release.Namespace (include "laravel.fullname" .)) }}
     {{- toYaml (mergeOverwrite $annotations (.Values.ingress.annotations | default dict)) | nindent 4 }}
   labels:
     name: {{ include "laravel.fullname" . }}-ingress
