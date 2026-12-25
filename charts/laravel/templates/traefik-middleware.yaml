@@ -1,0 +1,7 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "laravel.fullname" . }}-body-size
+spec:
+  buffering:
+    maxRequestBodyBytes: {{ .Values.ingress.maxRequestBodyBytes | int64 }}
