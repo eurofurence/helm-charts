@@ -29,6 +29,21 @@ entries:
   laravel:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-12-25T15:32:14.290551454Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey-io.github.io/valkey-helm
+      version: 0.9.0
+    description: A Helm chart for Kubernetes
+    digest: dd0c75447879ba8727665e95e1f30dec4742513ffe9a80d25886a012be081a44
+    name: laravel
+    type: application
+    urls:
+    - https://github.com/eurofurence/helm-charts/releases/download/laravel-0.3.2/laravel-0.3.2.tgz
+    version: 0.3.2
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-12-25T14:37:40.523741181Z"
     dependencies:
     - condition: valkey.enabled
@@ -356,4 +371,4 @@ entries:
     urls:
     - https://github.com/eurofurence/helm-charts/releases/download/mobile-app-0.0.1-beta.2/mobile-app-0.0.1-beta.2.tgz
     version: 0.0.1-beta.2
-generated: "2026-12-25T14:37:40.523797727Z"
+generated: "2026-12-25T15:32:14.290599657Z"
